@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Radick Corporation renovations gallery — roofing and siding renovation projects throughout Bucks County and the greater Philadelphia area.">
+  <title>Renovations Gallery — Radick Corporation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/Radick%20Home%20Photos/Radick%20Corp%20Logo.jpg" alt="Radick Corporation" class="nav-logo-img">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="ezaccess.html">E-Z Access Skylight</a></li>
+        <li><a href="contactus.html" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-hero-label">Photo Gallery</span>
+      <h1>Renovation projects</h1>
+      <p>
+        Roof and siding replacements, upgrades, and full exterior renovations —
+        giving older buildings a new lease on life with modern metal systems.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div style="display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;">
+        <a href="residential.html" class="btn btn-outline">Residential</a>
+        <a href="commercial.html" class="btn btn-outline">Commercial</a>
+        <a href="historical.html" class="btn btn-outline">Historical</a>
+        <a href="renovations.html" class="btn btn-primary">Renovations</a>
+      </div>
+
+      <div class="photo-grid">
+        <img src="images/Radick%20Rennovations%20Photos/bitting-res-bef-aft.jpg" alt="Bitting Residence Before and After">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-before.jpg" alt="Hoagland Chiropractic Before">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-after.jpg" alt="Hoagland Chiropractic After">
+        <img src="images/Radick%20Rennovations%20Photos/Hoagland-Chiropractic-4-Bef.jpg" alt="Hoagland Chiropractic 4 Before">
+        <img src="images/Radick%20Rennovations%20Photos/Hoagland-Chiropractic-4-Aft.jpg" alt="Hoagland Chiropractic 4 After">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-in-progress.jpg" alt="Hoagland Chiropractic In Progress">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-finishing-up-2.jpg" alt="Hoagland Chiropractic Finishing Up">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-roof-before.jpg" alt="Hoagland Chiropractic Roof Before">
+        <img src="images/Radick%20Rennovations%20Photos/Hoagland-Chiropractic-Finis.jpg" alt="Hoagland Chiropractic Finished">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-roof-after.jpg" alt="Hoagland Chiropractic Roof After">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-before2.jpg" alt="Hoagland Chiropractic Before 3">
+        <img src="images/Radick%20Rennovations%20Photos/hoagland-chiropractic-after2.jpg" alt="Hoagland Chiropractic After 3">
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Time for a renovation?</h2>
+    <p>
+      Metal roofing is one of the highest-return investments you can make in your property.
+      Contact us to explore your options.
+    </p>
+    <a href="contactus.html" class="btn btn-white">Get started</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <img src="images/Radick%20Home%20Photos/Radick%20Corp%20Logo.jpg" alt="Radick Corporation" class="footer-logo-img">
+        <p class="footer-tagline">Specializing in Metal Roofing, all types of Siding, and Custom Metal Products for residential and commercial applications.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="ezaccess.html">E-Z Access Skylight</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>80 Steamwhistle Drive<br>Northampton Industrial Park<br>Ivyland, PA 18974<br><br><a href="tel:2158704437">(215) 870-4437</a></address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2007 Radick Corporation, Inc. All Rights Reserved.</span>
+      <span>Website Design: Jared Schnitker</span>
+      <span>Metal Roofing &middot; Siding &middot; Custom Metal Products</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  </script>
+  <script src="lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Radick Corporation — Metal Roofing and Siding in Ivyland, PA. Call (215) 870-4437 or send us a message.">
+  <title>Contact Us — Radick Corporation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/Radick%20Home%20Photos/Radick%20Corp%20Logo.jpg" alt="Radick Corporation" class="nav-logo-img">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="ezaccess.html">E-Z Access Skylight</a></li>
+        <li><a href="contactus.html" class="nav-cta active">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-hero-label">Get in Touch</span>
+      <h1>Contact Us</h1>
+      <p>
+        Ready to discuss your project? Fill out the form below or give us a call.
+        We respond to all inquiries promptly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contact Layout -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="contact-layout">
+
+        <!-- Info Column -->
+        <div>
+          <span class="section-label">Our Location</span>
+          <h2 class="section-title">Radick Corporation</h2>
+          <div class="contact-info-block">
+
+            <div class="contact-info-item">
+              <h4>Address</h4>
+              <address>
+                <p>80 Steamwhistle Drive</p>
+                <p>Northampton Industrial Park</p>
+                <p>Ivyland, PA 18974</p>
+              </address>
+            </div>
+
+            <div class="contact-info-item">
+              <h4>Phone</h4>
+              <a href="tel:2158704437">(215) 870-4437</a>
+            </div>
+
+            <div class="contact-info-item">
+              <h4>Service Area</h4>
+              <p>
+                Residential and commercial clients throughout Bucks County
+                and the greater Philadelphia area.
+              </p>
+            </div>
+
+            <div class="contact-info-item">
+              <h4>What to expect</h4>
+              <p>
+                We'll review your message and follow up to discuss your project,
+                arrange a site visit, and provide a detailed estimate.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div>
+          <form
+            action="#"
+            method="POST"
+            onsubmit="handleSubmit(event)"
+            novalidate
+          >
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="first-name">First name</label>
+                <input type="text" id="first-name" name="first_name" required placeholder="Lee">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="last-name">Last name</label>
+                <input type="text" id="last-name" name="last_name" required placeholder="Radick">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:1.25rem;">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(215) 000-0000">
+            </div>
+
+            <div class="form-group">
+              <label for="project-type">Project type</label>
+              <select id="project-type" name="project_type">
+                <option value="">Select a service...</option>
+                <option value="metal-roofing">Metal Roofing</option>
+                <option value="siding">Siding</option>
+                <option value="custom-metal">Custom Metal Fabrication</option>
+                <option value="gutters">Gutters &amp; Drainage</option>
+                <option value="ez-access">E-Z Access Skylight</option>
+                <option value="other">Other / Not sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" required placeholder="Describe your project, approximate timeline, property type (residential or commercial), and any other details that would help us prepare an accurate estimate."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              Send message
+            </button>
+
+            <p id="form-success" style="display:none; margin-top:1rem; font-size:0.9rem; color:var(--accent); font-weight:500;">
+              Message sent. We'll be in touch shortly.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <img src="images/Radick%20Home%20Photos/Radick%20Corp%20Logo.jpg" alt="Radick Corporation" class="footer-logo-img">
+        <p class="footer-tagline">
+          Specializing in Metal Roofing, all types of Siding,
+          and Custom Metal Products for residential and commercial applications.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="ezaccess.html">E-Z Access Skylight</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>
+          80 Steamwhistle Drive<br>
+          Northampton Industrial Park<br>
+          Ivyland, PA 18974<br><br>
+          <a href="tel:2158704437">(215) 870-4437</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2007 Radick Corporation, Inc. All Rights Reserved.</span>
+      <span>Website Design: Jared Schnitker</span>
+      <span>Metal Roofing &middot; Siding &middot; Custom Metal Products</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = 'var(--accent)';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+      if (valid) {
+        document.getElementById('form-success').style.display = 'block';
+        form.reset();
+      }
+    }
+  </script>
+</body>
+</html>
