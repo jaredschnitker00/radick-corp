@@ -66,6 +66,11 @@
             </div>
 
             <div class="contact-info-item">
+              <h4>Email</h4>
+              <a href="mailto:lee@radickcorp.net">lee@radickcorp.net</a>
+            </div>
+
+            <div class="contact-info-item">
               <h4>Service Area</h4>
               <p>
                 Residential and commercial clients throughout Bucks County
@@ -87,11 +92,14 @@
         <!-- Form Column -->
         <div>
           <form
-            action="#"
+            action="https://formsubmit.co/lee@radickcorp.net"
             method="POST"
             onsubmit="handleSubmit(event)"
             novalidate
           >
+            <input type="hidden" name="_subject" value="New website inquiry - Radick Corporation">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
               <div class="form-group" style="margin-bottom:0;">
                 <label for="first-name">First name</label>
@@ -135,9 +143,10 @@
               Send message
             </button>
 
-            <p id="form-success" style="display:none; margin-top:1rem; font-size:0.9rem; color:var(--accent); font-weight:500;">
+            <p id="form-success" role="status" style="display:none; margin-top:1rem; font-size:0.9rem; color:var(--accent); font-weight:500;">
               Message sent. We'll be in touch shortly.
             </p>
+            <p id="form-error" role="alert" style="display:none; margin-top:1rem; font-size:0.9rem; color:var(--accent); font-weight:500;"></p>
           </form>
         </div>
 
@@ -191,22 +200,47 @@
       a.addEventListener('click', () => links.classList.remove('open'));
     });
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
       e.preventDefault();
-      const form = e.target;
-      const required = form.querySelectorAll('[required]');
+      const form    = e.target;
+      const button  = form.querySelector('button[type="submit"]');
+      const success = document.getElementById('form-success');
+      const error   = document.getElementById('form-error');
+      success.style.display = 'none';
+      error.style.display = 'none';
+
       let valid = true;
-      required.forEach(field => {
-        if (!field.value.trim()) {
-          field.style.borderColor = 'var(--accent)';
-          valid = false;
-        } else {
-          field.style.borderColor = '';
-        }
+      form.querySelectorAll('[required]').forEach(field => {
+        const ok = field.value.trim() && field.checkValidity();
+        field.style.borderColor = ok ? '' : 'var(--accent)';
+        if (!ok) valid = false;
       });
-      if (valid) {
-        document.getElementById('form-success').style.display = 'block';
+      if (!valid) {
+        error.textContent = 'Please fill in the highlighted fields, including a valid email address.';
+        error.style.display = 'block';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const data = await res.json();
+        // Only report success once the form service has accepted the message.
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+        success.style.display = 'block';
         form.reset();
+      } catch (err) {
+        console.error('Contact form failed:', err);
+        error.textContent = "Sorry, your message didn't go through. Please call (215) 870-4437 or email lee@radickcorp.net.";
+        error.style.display = 'block';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send message';
       }
     }
   </script>
