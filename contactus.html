@@ -67,7 +67,7 @@
 
             <div class="contact-info-item">
               <h4>Email</h4>
-              <a href="mailto:lee@radickcorp.net">lee@radickcorp.net</a>
+              <a href="mailto:lee@radickcorp.com">lee@radickcorp.com</a>
             </div>
 
             <div class="contact-info-item">
@@ -92,14 +92,13 @@
         <!-- Form Column -->
         <div>
           <form
-            action="https://formsubmit.co/lee@radickcorp.net"
+            action="https://formsubmit.co/lee@radickcorp.com"
             method="POST"
             onsubmit="handleSubmit(event)"
             novalidate
           >
             <input type="hidden" name="_subject" value="New website inquiry - Radick Corporation">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_cc" value="lee@radickcorp.com">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
               <div class="form-group" style="margin-bottom:0;">
@@ -237,7 +236,7 @@
         form.reset();
       } catch (err) {
         console.error('Contact form failed:', err);
-        error.textContent = "Sorry, your message didn't go through. Please call (215) 870-4437 or email lee@radickcorp.net.";
+        error.textContent = "Sorry, your message didn't go through. Please call (215) 870-4437 or email lee@radickcorp.com.";
         error.style.display = 'block';
       } finally {
         button.disabled = false;
